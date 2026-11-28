@@ -6,7 +6,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from evals.llm import LLM
@@ -71,6 +71,10 @@ def create_app(tutor: Tutor | None = None, line: LineClient | None = None, secre
         return {"ok": True}
 
     if enable_sim:  # local demo only: no authentication
+        @app.get("/")
+        def home():
+            return RedirectResponse("/sim")
+
         @app.get("/sim", response_class=HTMLResponse)
         def sim_page():
             return SIM.read_text(encoding="utf-8")

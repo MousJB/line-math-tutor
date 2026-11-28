@@ -113,6 +113,13 @@ def test_webhook_signature_and_dedupe(tmp_path):
     assert client.get("/sim").status_code == 404
 
 
+def test_root_leads_to_the_simulator_only_when_enabled(tmp_path):
+    tutor = Tutor(StateStore(str(tmp_path / "s.db")))
+    on = TestClient(create_app(tutor, LineClient(""), "", enable_sim=True))
+    assert on.get("/").url.path == "/sim"
+    assert TestClient(create_app(tutor, LineClient(""), "", enable_sim=False)).get("/").status_code == 404
+
+
 def test_missing_secret_rejects_everything(tmp_path):
     app = create_app(Tutor(StateStore(str(tmp_path / "s.db"))), LineClient(""), "", enable_sim=False)
     assert TestClient(app).post("/webhook", content=b"{}", headers={"X-Line-Signature": ""}).status_code == 401
