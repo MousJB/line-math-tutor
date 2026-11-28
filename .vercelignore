@@ -1,0 +1,10 @@
+.env
+*.db
+Dockerfile
+docker-compose.yml
+tests
+evals_tutor
+evals_shopping
+docs
+.pytest_cache
+__pycache__

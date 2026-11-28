@@ -5,6 +5,8 @@
 > 正誤判定はLLMではなくSymPyが行い、答えが漏れたヒントは送信前に差し替えます。
 > 30問で解答・採点を検証しました。90件のヒントのうち、審査で答えの漏れとされたものは送信分87件中2件です。
 
+**Live demo:** <https://line-math-tutor.vercel.app/sim> (browser simulator, **no model key**: template hints; grading is the real SymPy engine). A session can reset between serverless instances.
+
 ![Tutoring session in the local simulator](docs/demo.gif)
 
 **Status:** the LINE webhook is tested with signed requests against a mocked reply API, but the bot has **not been connected to a real LINE channel** yet. The recording shows the local browser simulator.
