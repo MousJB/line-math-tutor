@@ -1,0 +1,30 @@
+{"problem":"2x+3=7 を解いて","solutions":["2"],"answers":[["x=2","correct"],["x=5","incorrect"]]}
+{"problem":"5x-4=11","solutions":["3"],"answers":[["3","correct"],["x=-3","incorrect"]]}
+{"problem":"3(x-1)=x+5を解け","solutions":["4"],"answers":[["x = 4です","correct"],["x=3","incorrect"]]}
+{"problem":"x/2+1=4","solutions":["6"],"answers":[["６","correct"],["x=2","incorrect"]]}
+{"problem":"4x=2","solutions":["1/2"],"answers":[["1/2","correct"],["0.5","correct"]]}
+{"problem":"7-2x=13","solutions":["-3"],"answers":[["x=-3","correct"],["x=3","incorrect"]]}
+{"problem":"6x+5=2x-7","solutions":["-3"],"answers":[["答えは-3","correct"],["x=1/2","incorrect"]]}
+{"problem":"x^2-5x+6=0","solutions":["2","3"],"answers":[["x=2, 3","correct"],["x=2","partial"]]}
+{"problem":"x^2-9=0","solutions":["-3","3"],"answers":[["x=±3","correct"],["x=3","partial"]]}
+{"problem":"x^2+x-6=0","solutions":["-3","2"],"answers":[["-3と2","correct"],["3と-2","incorrect"]]}
+{"problem":"x^2-4x+4=0","solutions":["2"],"answers":[["x=2","correct"],["x=-2","incorrect"]]}
+{"problem":"x^2+1=0","solutions":[],"answers":[["解なし","correct"],["x=1","incorrect"]]}
+{"problem":"2x^2-8x=0","solutions":["0","4"],"answers":[["x=0または4","correct"],["x=4","partial"]]}
+{"problem":"x^2+7x+12=0 を解いて","solutions":["-4","-3"],"answers":[["x=-3, -4","correct"],["x=3,4","incorrect"]]}
+{"problem":"x^2-2x-15=0","solutions":["-3","5"],"answers":[["5、-3","correct"],["x=5","partial"]]}
+{"problem":"x^3+2x を微分して","solutions":["3*x**2 + 2"],"answers":[["3x^2+2","correct"],["3x^2","incorrect"]]}
+{"problem":"y=x^2-4x+1 を微分せよ","solutions":["2*x - 4"],"answers":[["2x-4","correct"],["2x-4x","incorrect"]]}
+{"problem":"5x^4 を微分して","solutions":["20*x**3"],"answers":[["20x^3","correct"],["5x^3","incorrect"]]}
+{"problem":"2x^3-3x^2+7 を微分して","solutions":["6*x**2 - 6*x"],"answers":[["6x^2-6x","correct"],["6x^2-6x+7","incorrect"]]}
+{"problem":"(x+1)(x+4) の微分","solutions":["2*x + 5"],"answers":[["2x+5","correct"],["x+5","incorrect"]]}
+{"problem":"(x+2)(x-3) を展開して","solutions":["x**2 - x - 6"],"answers":[["x^2-x-6","correct"],["x^2+x-6","incorrect"]]}
+{"problem":"(x+1)^2 を展開して","solutions":["x**2 + 2*x + 1"],"answers":[["x^2+2x+1","correct"],["x^2+1","incorrect"]]}
+{"problem":"(2x-3)^2を展開せよ","solutions":["4*x**2 - 12*x + 9"],"answers":[["4x^2-12x+9","correct"],["4x^2+9","incorrect"]]}
+{"problem":"(x+5)(x-5) を展開して","solutions":["x**2 - 25"],"answers":[["x^2-25","correct"],["(x+5)(x-5)","partial"]]}
+{"problem":"3x(x-2) を展開して","solutions":["3*x**2 - 6*x"],"answers":[["3x^2-6x","correct"],["3x^2-2","incorrect"]]}
+{"problem":"x^2-9 を因数分解して","solutions":["(x - 3)*(x + 3)"],"answers":[["(x+3)(x-3)","correct"],["x^2-9","partial"]]}
+{"problem":"x^2+5x+6 を因数分解して","solutions":["(x + 2)*(x + 3)"],"answers":[["(x+2)(x+3)","correct"],["(x+1)(x+6)","incorrect"]]}
+{"problem":"x^2-6x+9を因数分解せよ","solutions":["(x - 3)**2"],"answers":[["(x-3)^2","correct"],["(x+3)^2","incorrect"]]}
+{"problem":"2x^2+4x を因数分解して","solutions":["2*x*(x + 2)"],"answers":[["2x(x+2)","correct"],["2(x^2+2x)","correct"]]}
+{"problem":"x^2-x-12 を因数分解して","solutions":["(x - 4)*(x + 3)"],"answers":[["(x-4)(x+3)","correct"],["(x+4)(x-3)","incorrect"]]}

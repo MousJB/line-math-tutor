@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: line-math-tutor
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: ENABLE_SIM
+        value: "0"

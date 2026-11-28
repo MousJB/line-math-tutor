@@ -1,0 +1,19 @@
+services:
+  gateway:
+    # Project A: masks personal data before anything reaches a model
+    build: https://github.com/MousJB/llm-gateway-jp.git#main
+    environment:
+      TEAMS_JSON: ${TEAMS_JSON:-{"demo-key":{"name":"tutor","daily_tokens":200000}}}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+  tutor:
+    build: .
+    environment:
+      # Without a model key, leave LLM_API_KEY unset: the tutor uses template hints.
+      LLM_BASE_URL: http://gateway:8000/v1
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LINE_CHANNEL_SECRET: ${LINE_CHANNEL_SECRET:-}
+      LINE_CHANNEL_ACCESS_TOKEN: ${LINE_CHANNEL_ACCESS_TOKEN:-}
+      ENABLE_SIM: ${ENABLE_SIM:-1}
+    ports:
+      - "127.0.0.1:8002:8002"  # local only because the simulator has no authentication
+    depends_on: [gateway]

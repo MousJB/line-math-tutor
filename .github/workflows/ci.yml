@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Smoke test without any key
+        run: |
+          for i in $(seq 1 40); do curl -sf localhost:8002/health && break; sleep 1; done
+          curl -sf localhost:8002/sim/message -H 'Content-Type: application/json' \
+            -d '{"user":"ci","message":"2x+3=7"}' | grep -F 'ヒント1'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8002/webhook -d '{}')" = 401
+      - if: failure()
+        run: docker compose logs
